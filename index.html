@@ -8,8 +8,15 @@
   <meta property="og:title" content="Méga Meuble — Koléa, Tipaza">
   <meta property="og:description" content="Localisation, WhatsApp et réseaux sociaux officiels de Méga Meuble à Koléa (Tipaza).">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="logo.jpg">
+  <meta property="og:url" content="https://hidrom12.github.io/mega-meuble-kolea/">
+  <meta property="og:image" content="https://hidrom12.github.io/mega-meuble-kolea/logo.jpg">
+  <meta property="og:image:alt" content="Logo Méga Meuble">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Méga Meuble — Koléa, Tipaza">
+  <meta name="twitter:description" content="Localisation, WhatsApp et réseaux sociaux officiels de Méga Meuble à Koléa (Tipaza).">
+  <meta name="twitter:image" content="https://hidrom12.github.io/mega-meuble-kolea/logo.jpg">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg">
   <meta name="theme-color" content="#1A1E20">
   <style>
     :root {
@@ -36,16 +43,31 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background:
-        radial-gradient(circle at top right, rgba(210, 174, 120, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at top right, rgba(210, 174, 120, 0.12) 0%, transparent 45%),
         radial-gradient(circle at bottom left, rgba(210, 174, 120, 0.06) 0%, transparent 42%),
         var(--bg);
       color: var(--ink);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 26px 18px 42px;
-      line-height: 1.45;
+      padding: 24px 18px 44px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Crisp Arabic typography polish */
+    html[lang="ar"] body {
+      font-family: "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", Arial, sans-serif;
+      line-height: 1.62;
+    }
+
+    html[lang="ar"] .brand-name,
+    html[lang="ar"] .lang-btn,
+    html[lang="ar"] .category-chip,
+    html[lang="ar"] .link-title,
+    html[lang="ar"] .quick-btn {
+      letter-spacing: 0 !important;
+      text-transform: none;
     }
 
     .container {
@@ -65,7 +87,7 @@
       border-radius: 999px;
       padding: 3px;
       gap: 2px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .lang-btn {
@@ -90,7 +112,8 @@
     /* Brand header */
     .header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      width: 100%;
     }
 
     .logo-wrap {
@@ -99,7 +122,7 @@
       margin: 0 auto 14px;
       border-radius: 26px;
       overflow: hidden;
-      border: 1px solid rgba(210, 174, 120, 0.3);
+      border: 1px solid rgba(210, 174, 120, 0.32);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       background: #1C2022;
     }
@@ -125,7 +148,7 @@
       align-items: center;
       gap: 6px;
       margin-top: 8px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: rgba(210, 174, 120, 0.1);
       border: 1px solid rgba(210, 174, 120, 0.25);
@@ -140,19 +163,108 @@
       flex-shrink: 0;
     }
 
+    .showroom-meta {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .showroom-meta:empty {
+      display: none;
+    }
+
+    .showroom-meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .showroom-meta-row svg {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
     .tagline {
       margin-top: 8px;
       font-size: 13.5px;
       color: var(--muted);
     }
 
-    /* Quick action bar */
+    /* Subtle category showcase strip (easy to replace with real photos later) */
+    .categories {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .category-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(210, 174, 120, 0.14);
+      color: #D9D1C6;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Optional real-photo gallery slot (hidden until photo URLs are added in SHOWROOM_PHOTOS below) */
+    .gallery {
+      width: 100%;
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .gallery.has-photos {
+      display: grid;
+    }
+
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      aspect-ratio: 4 / 3;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(transparent, rgba(20, 23, 25, 0.86));
+      color: #F4EFE8;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Quick action bar: Call + Save Contact + Copy Number */
     .quick-actions {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     .quick-btn {
@@ -170,7 +282,7 @@
       text-decoration: none;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, filter 0.16s ease;
+      transition: transform 0.16s ease, filter 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
     .quick-btn.secondary {
@@ -178,6 +290,14 @@
       color: var(--ink);
       border-color: var(--border);
       font-weight: 600;
+    }
+
+    .quick-btn.full {
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      flex-wrap: wrap;
     }
 
     .quick-btn:hover {
@@ -254,7 +374,7 @@
     .badge-maps      { background: linear-gradient(135deg, #EA4335, #C5221F); }
     .badge-instagram { background: linear-gradient(135deg, #F58529, #DD2A7B 55%, #8134AF); }
     .badge-facebook  { background: linear-gradient(135deg, #1877F2, #0C5BC6); }
-    .badge-tiktok    { background: linear-gradient(135deg, #111315, #000000); border: 1px solid rgba(255,255,255,0.14); }
+    .badge-tiktok    { background: linear-gradient(135deg, #111315, #000000); border: 1px solid rgba(255, 255, 255, 0.14); }
 
     .link-text {
       flex: 1;
@@ -296,11 +416,30 @@
       transform: scaleX(-1) translateX(3px);
     }
 
+    /* Footer */
     .footer {
+      width: 100%;
       margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(210, 174, 120, 0.14);
       text-align: center;
       font-size: 12.5px;
       color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 12px;
+    }
+
+    html[lang="ar"] .footer-brand {
+      letter-spacing: 0;
     }
 
     .phone-display {
@@ -325,6 +464,7 @@
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      z-index: 20;
     }
 
     .toast.show {
@@ -336,7 +476,7 @@
 <body>
   <main class="container">
     <div class="lang-bar" role="group" aria-label="Language">
-      <button class="lang-btn active" type="button" data-lang="fr">FR</button>
+      <button class="lang-btn" type="button" data-lang="fr">FR</button>
       <button class="lang-btn" type="button" data-lang="ar">عربي</button>
       <button class="lang-btn" type="button" data-lang="en">EN</button>
     </div>
@@ -352,24 +492,38 @@
         </svg>
         <span id="location">Koléa, Wilaya de Tipaza</span>
       </div>
+      <div class="showroom-meta" id="showroom-meta"></div>
       <p class="tagline" id="tagline">Mobilier moderne pour votre intérieur</p>
     </header>
 
+    <div class="categories" id="categories" aria-label="Collections"></div>
+    <div class="gallery" id="gallery" aria-label="Showroom"></div>
+
     <div class="quick-actions">
       <a class="quick-btn" href="tel:+213657714048">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
         <span id="btn-call">Appeler</span>
       </a>
-      <button class="quick-btn secondary" type="button" id="copy-phone">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      <a class="quick-btn secondary" href="mega-meuble.vcf" download="Mega-Meuble.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
         </svg>
-        <span id="btn-copy">Copier le n°</span>
-      </button>
+        <span id="btn-save">Enregistrer</span>
+      </a>
     </div>
+
+    <button class="quick-btn secondary full" type="button" id="copy-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      <span id="btn-copy">Copier le numéro</span> &middot; <span class="phone-display">+213 657 71 40 48</span>
+    </button>
 
     <section class="links" aria-label="Liens officiels">
       <!-- WhatsApp -->
@@ -383,7 +537,7 @@
           <span class="link-title" id="t-wa">WhatsApp</span>
           <span class="link-sub"><span id="s-wa">Écrivez-nous directement</span> · <span class="phone-display">+213 657 71 40 48</span></span>
         </span>
-        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
 
       <!-- Google Maps -->
@@ -397,7 +551,7 @@
           <span class="link-title" id="t-maps">Google Maps</span>
           <span class="link-sub" id="s-maps">Itinéraire vers notre showroom · Koléa</span>
         </span>
-        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
 
       <!-- Instagram -->
@@ -413,7 +567,7 @@
           <span class="link-title" id="t-ig">Instagram</span>
           <span class="link-sub">@_mega_meubles_</span>
         </span>
-        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
 
       <!-- Facebook -->
@@ -427,7 +581,7 @@
           <span class="link-title" id="t-fb">Facebook</span>
           <span class="link-sub" id="s-fb">Notre page officielle</span>
         </span>
-        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
 
       <!-- TikTok -->
@@ -441,12 +595,13 @@
           <span class="link-title" id="t-tt">TikTok</span>
           <span class="link-sub">@mega_meubles</span>
         </span>
-        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </section>
 
     <footer class="footer">
-      <span class="phone-display">+213 657 71 40 48</span> &middot; Méga Meuble · <span id="footer-loc">Koléa, Tipaza</span>
+      <span class="footer-brand" id="footer-brand">MÉGA MEUBLE</span>
+      <span><span class="phone-display">+213 657 71 40 48</span> &middot; <span id="footer-loc">Koléa, Tipaza</span></span>
     </footer>
   </main>
 
@@ -454,14 +609,28 @@
 
   <script>
     const PHONE = "+213657714048";
+
+    // Optional showroom details — fill in anytime to display automatically in FR / AR / EN.
+    const SHOWROOM_INFO = {
+      address: { fr: "", ar: "", en: "" },
+      hours:   { fr: "", ar: "", en: "" }
+    };
+
+    // Optional real showroom photos — add { src: "photo1.jpg", label: { fr: "Salons", ar: "صالونات", en: "Living" } }
+    // to automatically display a 2-column showcase gallery right below the categories strip.
+    const SHOWROOM_PHOTOS = [];
+
     const COPY = {
       fr: {
         dir: "ltr",
         location: "Koléa, Wilaya de Tipaza",
         footerLoc: "Koléa, Tipaza",
+        footerBrand: "MÉGA MEUBLE",
         tagline: "Mobilier moderne pour votre intérieur",
+        categories: ["Salons", "Chambres", "Salles à manger", "Décor"],
         call: "Appeler",
-        copy: "Copier le n°",
+        save: "Enregistrer",
+        copy: "Copier le numéro",
         copied: "Numéro copié ✓",
         waTitle: "WhatsApp",
         waSub: "Écrivez-nous directement",
@@ -476,8 +645,11 @@
         dir: "rtl",
         location: "القليعة، ولاية تيبازة",
         footerLoc: "القليعة، تيبازة",
+        footerBrand: "ميغا موبل",
         tagline: "أثاث عصري لمنزلك",
+        categories: ["صالونات", "غرف نوم", "غرف طعام", "ديكور"],
         call: "اتصل بنا",
+        save: "حفظ الرقم",
         copy: "نسخ الرقم",
         copied: "تم نسخ الرقم ✓",
         waTitle: "واتساب",
@@ -493,8 +665,11 @@
         dir: "ltr",
         location: "Koléa, Tipaza Province",
         footerLoc: "Koléa, Tipaza",
+        footerBrand: "MÉGA MEUBLE",
         tagline: "Modern furniture for your home",
+        categories: ["Living Rooms", "Bedrooms", "Dining", "Decor"],
         call: "Call",
+        save: "Save Contact",
         copy: "Copy number",
         copied: "Number copied ✓",
         waTitle: "WhatsApp",
@@ -508,18 +683,92 @@
       }
     };
 
-    let currentLang = "fr";
     const buttons = document.querySelectorAll(".lang-btn");
+    const metaEl = document.getElementById("showroom-meta");
+    const categoriesEl = document.getElementById("categories");
+    const galleryEl = document.getElementById("gallery");
+    let currentLang = "fr";
 
-    function applyLang(lang) {
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem("mm_lang");
+        if (saved && COPY[saved]) return saved;
+      } catch {}
+      const list = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "fr"];
+      for (const item of list) {
+        const code = String(item).toLowerCase().slice(0, 2);
+        if (code === "ar" || code === "en" || code === "fr") return code;
+      }
+      return "fr";
+    }
+
+    function renderMeta(lang) {
+      metaEl.innerHTML = "";
+      const addr = SHOWROOM_INFO.address[lang];
+      const hrs = SHOWROOM_INFO.hours[lang];
+      if (addr) {
+        const row = document.createElement("span");
+        row.className = "showroom-meta-row";
+        row.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+        const txt = document.createElement("span");
+        txt.textContent = addr;
+        row.appendChild(txt);
+        metaEl.appendChild(row);
+      }
+      if (hrs) {
+        const row = document.createElement("span");
+        row.className = "showroom-meta-row";
+        row.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+        const txt = document.createElement("span");
+        txt.textContent = hrs;
+        row.appendChild(txt);
+        metaEl.appendChild(row);
+      }
+    }
+
+    function renderGallery(lang) {
+      if (!SHOWROOM_PHOTOS.length) {
+        galleryEl.classList.remove("has-photos");
+        galleryEl.innerHTML = "";
+        return;
+      }
+      galleryEl.classList.add("has-photos");
+      galleryEl.innerHTML = "";
+      for (const photo of SHOWROOM_PHOTOS) {
+        const card = document.createElement("div");
+        card.className = "gallery-item";
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = (photo.label && (photo.label[lang] || photo.label.fr)) || "Méga Meuble";
+        img.loading = "lazy";
+        card.appendChild(img);
+        const cap = photo.label && (photo.label[lang] || photo.label.fr);
+        if (cap) {
+          const span = document.createElement("span");
+          span.className = "gallery-caption";
+          span.textContent = cap;
+          card.appendChild(span);
+        }
+        galleryEl.appendChild(card);
+      }
+    }
+
+    function applyLang(lang, persist) {
       const t = COPY[lang] || COPY.fr;
       currentLang = lang;
+      if (persist) {
+        try { localStorage.setItem("mm_lang", lang); } catch {}
+      }
       document.documentElement.lang = lang;
       document.documentElement.dir = t.dir;
       document.getElementById("location").textContent = t.location;
       document.getElementById("footer-loc").textContent = t.footerLoc;
+      document.getElementById("footer-brand").textContent = t.footerBrand;
       document.getElementById("tagline").textContent = t.tagline;
       document.getElementById("btn-call").textContent = t.call;
+      document.getElementById("btn-save").textContent = t.save;
       document.getElementById("btn-copy").textContent = t.copy;
       document.getElementById("t-wa").textContent = t.waTitle;
       document.getElementById("s-wa").textContent = t.waSub;
@@ -529,10 +778,22 @@
       document.getElementById("t-fb").textContent = t.fbTitle;
       document.getElementById("s-fb").textContent = t.fbSub;
       document.getElementById("t-tt").textContent = t.ttTitle;
+
+      categoriesEl.innerHTML = "";
+      for (const label of t.categories) {
+        const chip = document.createElement("span");
+        chip.className = "category-chip";
+        chip.textContent = label;
+        categoriesEl.appendChild(chip);
+      }
+
+      renderMeta(lang);
+      renderGallery(lang);
       buttons.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     }
 
-    buttons.forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+    buttons.forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang, true)));
+    applyLang(detectInitialLang(), false);
 
     const toast = document.getElementById("toast");
     let toastTimer;
